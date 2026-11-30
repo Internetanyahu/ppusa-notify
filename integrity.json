@@ -1,17 +1,17 @@
 {
-  "version": "1.0.1",
-  "generatedAt": "2026-11-30T10:21:54.437Z",
+  "version": "1.0.2",
+  "generatedAt": "2026-11-30T10:23:54.584Z",
   "note": "Buyer files must match these hashes or the notifier refuses to unlock.",
   "files": {
-    "manifest.json": "5505db2b839f67a109e181c7375a4bb617631969a011a10f1a461a7d9df17274",
+    "manifest.json": "84631c924e25206fa865d19ed30a32507c1620ea7e76e376deb32de8fbd9416c",
     "background.js": "4e0f910b59d03278590f2c1175edac228926601a16eda287dba28b9f790fd6fc",
     "gate.js": "6b84ae5be09b39b3b56b32904d15cf050ed9c03179c4af87b7618e666efb0cf8",
     "popup.html": "5e4c9eb6305f49c5edba926a789c8c85ec7bd97420e0d41146fc29e4991f21ed",
     "popup.js": "6dbfdefe701db65f10ea9a44075f187d2c4ee0c43b8edc22987b34538b02ce9d",
     "config.js": "8ee520a90856995c2a09a04a0e1fdc92dce3dcd075ee10e384ccfd2b5c93588e",
-    "updater.html": "298094632c9cf01752b02fc3bba9fb18898ea1571fb432d4111891aee6ded0db",
-    "updater.js": "be66400a6958950cd8920400551089f4503eb875744dc5bdbe780ba4e22e633c",
-    "updater-page.js": "4601b4835515de2d32849d1680700969a7d37fed72a466752c619a0bc7ca2597",
+    "updater.html": "0cdf10b73266a32fbf4cc66d3efbe6b1c30f506af2ae87f1074ae4f520f62785",
+    "updater.js": "f7b7c8c55d0c5cfb132ded0e59ae81280648edde6ffd222f9fbdc8c1f2119ecd",
+    "updater-page.js": "22cc90911f6c98ecf9dbf3e92720c3c974df7267baf9d8878ddc25986ad51089",
     "updater-config.js": "c5d11b680db55ccd507f95dd02c491686bbe2949e0236e4de0601e4a3e967ab8"
   }
 }

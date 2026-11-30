@@ -15,6 +15,7 @@
   .steps{padding-left:22px}
   .steps li{padding:0 0 20px 4px}
   .steps li:last-child{padding-bottom:0}
+  input{width:100%;margin:0 0 6px;padding:8px 10px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#e2e8f0;font:12px ui-monospace,monospace}
   button{border:0;border-radius:6px;padding:9px 13px;font-weight:700;cursor:pointer;color:#fff}
   button:disabled{opacity:.45;cursor:wait}
   .primary{background:#2563eb}
@@ -37,6 +38,8 @@
       <li>
         <h2>Link the installed extension folder (once)</h2>
         <p class="note">Choose the folder containing manifest.json.</p>
+        <input id="token" type="password" placeholder="GitHub token (only for a private repo)" autocomplete="off">
+        <div id="tokenStatus" class="msg">Public repo: leave the token empty.</div>
         <button id="link" class="primary">Choose extension folder</button>
         <div id="linkStatus" class="msg">Checking...</div>
       </li>

@@ -3,7 +3,8 @@
  * Copy this file, updater.html and updater-page.js into any extension repo, then
  * create updater-config.js with UPDATER_CONFIG (see README). Nothing else changes:
  * the updater resolves the repo's main commit, lists files through jsDelivr's CDN
- * mirror (no GitHub token, no API rate limit), compares each file's git blob SHA
+ * mirror (no token needed for public repos), or the GitHub API with a saved read-only
+ * token when the repo is private, compares each file's git blob SHA
  * with the folder you loaded unpacked, downloads only what differs, writes it via
  * the File System Access API, verifies every byte, and asks for a reload.
  *
@@ -67,8 +68,21 @@
     } finally { clearTimeout(timer); }
   }
 
+  /* Optional read-only token, stored in this browser only. Needed when the repo is
+     private, because jsDelivr mirrors public repos only. */
+  async function token() {
+    try { const v = await chrome.storage.local.get('dropinUpdaterToken'); return String((v && v.dropinUpdaterToken) || '').trim(); } catch (e) { return ''; }
+  }
+  function ghHeaders(t) {
+    const h = { Accept: 'application/vnd.github+json' };
+    if (t) h.Authorization = 'Bearer ' + t;
+    return h;
+  }
+
   async function latestCommitSha(c) {
-    const res = await cdnFetch('https://api.github.com/repos/' + c.repo + '/git/ref/heads/' + c.branch, 'GitHub branch check');
+    const t = await token();
+    const res = await fetch('https://api.github.com/repos/' + c.repo + '/git/ref/heads/' + c.branch, { cache: 'no-store', headers: ghHeaders(t) });
+    if (!res.ok) throw new Error('GitHub branch check failed (' + res.status + ')' + (t ? '.' : '. Private repo? Save a read-only token above.'));
     const data = await res.json();
     const sha = data && data.object && data.object.sha;
     if (!/^[a-f0-9]{40}$/i.test(sha || '')) throw new Error('GitHub returned an invalid ' + c.branch + ' commit.');
@@ -91,7 +105,9 @@
 
   async function remoteFiles() {
     const c = cfg();
+    const t = await token();
     const sha = await latestCommitSha(c);
+    if (t) return apiFiles(c, sha, t);
     const listingRes = await cdnFetch('https://data.jsdelivr.com/v1/package/gh/' + c.repo + '@' + sha, 'Pinned CDN listing');
     const listing = await listingRes.json();
     const paths = flatten(listing.files, '', []);
@@ -102,6 +118,33 @@
       const bytes = new Uint8Array(await res.arrayBuffer());
       return { path: p.path, sha: await gitBlobSha(bytes), bytes };
     }));
+    return files;
+  }
+
+  /* Private repo path: same comparison, bytes pulled through the API. */
+  async function apiFiles(c, sha, t) {
+    const treeRes = await fetch('https://api.github.com/repos/' + c.repo + '/git/trees/' + sha + '?recursive=1', { cache: 'no-store', headers: ghHeaders(t) });
+    if (!treeRes.ok) throw new Error('GitHub file listing failed (' + treeRes.status + ').');
+    const tree = await treeRes.json();
+    const wanted = (tree.tree || []).filter(e => e.type === 'blob').map(e => e.path).map(path => {
+      if (c.basePath) {
+        if (path.indexOf(c.basePath + '/') !== 0) return null;
+        const local = path.slice(c.basePath.length + 1);
+        return c.files.indexOf(local) >= 0 ? { local, remote: path } : null;
+      }
+      return c.files.indexOf(path) >= 0 ? { local: path, remote: path } : null;
+    }).filter(Boolean);
+    if (!wanted.some(w => w.local === 'manifest.json')) throw new Error('The commit has no manifest.json; refusing to update.');
+    const files = [];
+    for (const w of wanted) {
+      const r = await fetch('https://api.github.com/repos/' + c.repo + '/contents/' + w.remote.split('/').map(encodeURIComponent).join('/') + '?ref=' + sha, { cache: 'no-store', headers: ghHeaders(t) });
+      if (!r.ok) throw new Error('Download of ' + w.local + ' failed (' + r.status + ').');
+      const j = await r.json();
+      const bin = atob(String(j.content || '').replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      files.push({ path: w.local, sha: await gitBlobSha(bytes), bytes });
+    }
     return files;
   }
 

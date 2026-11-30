@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PPUSA Notis Publisher",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Publisher side: reads your notifications page, finds war calls, encrypts them, and commits a timestamped locked file to the notis repo.",
   "permissions": [
     "storage"

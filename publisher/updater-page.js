@@ -105,6 +105,19 @@ checkButton.addEventListener('click', async () => {
 
 applyButton.addEventListener('click', installUpdate);
 
+/* Read-only token for a private repo. Stays in this browser. */
+const tokenInput = $('token');
+if (tokenInput) {
+  chrome.storage.local.get('dropinUpdaterToken', v => { tokenInput.value = (v && v.dropinUpdaterToken) || ''; });
+  tokenInput.addEventListener('change', () => {
+    const value = tokenInput.value.trim();
+    chrome.storage.local.set({ dropinUpdaterToken: value }, async () => {
+      $('tokenStatus').textContent = value ? 'Token saved. Rechecking...' : 'Token cleared.';
+      await render();
+    });
+  });
+}
+
 (async () => {
   try {
     const info = await render();
