@@ -1,21 +1,36 @@
 {
   "manifest_version": 3,
   "name": "PPUSA Notis Publisher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Publisher side: reads your notifications page, finds war calls, encrypts them, and commits a timestamped locked file to the notis repo.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "*://powerplayusa.net/*",
-    "https://api.github.com/*"
+    "https://api.github.com/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://data.jsdelivr.com/*"
   ],
-  "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Publish notifications" },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Publish notifications"
+  },
   "content_scripts": [
     {
-      "matches": ["*://powerplayusa.net/notifications*", "*://*.powerplayusa.net/notifications*"],
-      "js": ["publish.js"],
+      "matches": [
+        "*://powerplayusa.net/notifications*",
+        "*://*.powerplayusa.net/notifications*"
+      ],
+      "js": [
+        "publish.js"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "icons": { "128": "icon128.png" }
+  "icons": {
+    "128": "icon128.png"
+  }
 }

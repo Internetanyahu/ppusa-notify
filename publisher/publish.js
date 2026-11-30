@@ -102,7 +102,13 @@
       document.documentElement.appendChild(panel);
     }
     panel.innerHTML = '';
-    panel.append(el('div', { style: 'font-weight:700;color:#7dd3fc;margin-bottom:6px' }, 'Notis publisher'));
+    panel.append(el('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-bottom:6px' },
+      el('div', { style: 'font-weight:700;color:#7dd3fc' }, 'Notis publisher'),
+      el('button', {
+        style: 'background:#334155;border:0;color:#fff;border-radius:5px;padding:4px 8px;cursor:pointer;font-weight:700',
+        title: 'Compare this folder with the latest GitHub commit and install the difference',
+        onclick: () => { try { chrome.runtime.sendMessage({ pub: 'open-updater' }); } catch (e) { } }
+      }, 'Updates')));
     const fields = [
       ['repo', 'Repo (owner/name)'],
       ['token', 'GitHub token'],

@@ -7,5 +7,5 @@ self.NOTIS_CONFIG = {
   passphrase: 'REPLACE_WITH_PUBLISHER_PASSPHRASE',
   unlockMs: 60 * 60 * 1000,
   checkEveryMs: 5 * 60 * 1000,
-  PROTECTED: ['manifest.json', 'background.js', 'gate.js', 'popup.html', 'popup.js', 'config.js']
+  PROTECTED: ['manifest.json', 'background.js', 'gate.js', 'popup.html', 'popup.js', 'config.js', 'updater.html', 'updater.js', 'updater-page.js', 'updater-config.js']
 };

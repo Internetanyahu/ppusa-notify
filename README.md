@@ -71,3 +71,22 @@ served per-buyer; this design deliberately avoids a server.
 - `paid.json`, `index.json` and `locked/` are public by design (buyer must read them).
 - The payload is AES-GCM with PBKDF2-SHA256 (200k iterations, random salt + IV per
   publish). Without the passphrase the public files are useless.
+
+## Updating
+
+Both builds ship the same drop-in updater (`updater.js`, `updater-page.js`,
+`updater.html`, `updater-config.js`):
+
+- **Buyer**: **Update** button in the popup opens `updater.html`.
+- **Publisher**: **Updates** button in the publisher panel opens the same page.
+
+The updater links the installed folder once, compares git blob SHAs against the latest
+`main` commit through jsDelivr, downloads only changed files and verifies each one. This
+repo keeps the extensions in subfolders, so both configs set `basePath` (`buyer` /
+`publisher`): local paths are the installed folder, `basePath` is where it lives here.
+
+The buyer's `config.js` `PROTECTED` list now includes the four updater files, so
+`integrity.json` covers them too and a tampered updater fails the unlock check.
+
+Buyers who already installed 1.0.0 have no updater yet and need the new zip once;
+after that the button works.

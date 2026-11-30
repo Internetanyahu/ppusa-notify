@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const PROTECTED = ['manifest.json', 'background.js', 'gate.js', 'popup.html', 'popup.js', 'config.js'];
+const PROTECTED = ['manifest.json', 'background.js', 'gate.js', 'popup.html', 'popup.js', 'config.js', 'updater.html', 'updater.js', 'updater-page.js', 'updater-config.js'];
 const files = {};
 for (const path of PROTECTED) {
   const bytes = await readFile(new URL('../buyer/' + path, import.meta.url));

@@ -69,5 +69,9 @@ async function loadNotis() {
 }
 
 $('load').addEventListener('click', loadNotis);
+$('update').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('updater.html') });
+  window.close();
+});
 refresh();
 setInterval(refresh, 30000);
