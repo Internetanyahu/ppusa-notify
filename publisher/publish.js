@@ -44,12 +44,12 @@
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     });
   }
-  const b64 = text => {
-    const bytes = new TextEncoder().encode(text);
+  const bytesToB64 = bytes => {
     let bin = '';
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     return btoa(bin);
   };
+  const b64 = text => bytesToB64(new TextEncoder().encode(text));
 
   async function encrypt(text, passphrase) {
     const enc = new TextEncoder();
@@ -63,7 +63,7 @@
     const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(text));
     const out = new Uint8Array(16 + 12 + ct.byteLength);
     out.set(salt, 0); out.set(iv, 16); out.set(new Uint8Array(ct), 28);
-    return b64(String.fromCharCode.apply(null, out));
+    return bytesToB64(out);
   }
 
   function scrape() {

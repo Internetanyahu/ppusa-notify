@@ -45,7 +45,10 @@ most one hour.
 1. Copy `buyer/` into a folder for that player.
 2. In `config.js` set `repo`, the **same passphrase** you used to publish, and keep
    `PROTECTED` as-is.
-3. Zip and send. They load it unpacked, type the GitHub username they paid with, and
+3. Re-run `node tools/make-integrity.mjs` and push, so `integrity.json` matches your
+   edited `config.js`. If you skip this, the copy refuses to unlock (that is the gate
+   working, not a bug).
+4. Zip and send. They load it unpacked, type the GitHub username they paid with, and
    press **Unlock**. Access lasts one hour, then they unlock again (still paid) or pay.
 
 ## "He can't change his extension"
