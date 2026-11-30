@@ -1,0 +1,9 @@
+{
+  "buyers": {
+    "example-player": {
+      "paidUntil": "2026-12-31T00:00:00Z",
+      "note": "replace with real buyers; keys are lowercase GitHub usernames"
+    }
+  },
+  "updatedAt": "2026-11-30T00:00:00Z"
+}

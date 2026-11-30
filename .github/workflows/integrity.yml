@@ -1,0 +1,34 @@
+name: Refresh buyer integrity manifest
+
+on:
+  push:
+    paths:
+      - 'buyer/**'
+      - 'tools/make-integrity.mjs'
+      - '.github/workflows/integrity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rebuild integrity.json
+        run: node tools/make-integrity.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- integrity.json; then
+            echo "integrity.json already current"
+            exit 0
+          fi
+          git config user.name "integrity-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add integrity.json
+          git commit -m "Refresh buyer integrity manifest"
+          git push
