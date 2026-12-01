@@ -9,7 +9,6 @@ self.UPDATER_CONFIG = {
     'manifest.json',
     'background.js',
     'publish.js',
-    'icon128.png',
     'updater.html',
     'updater.js',
     'updater-page.js',

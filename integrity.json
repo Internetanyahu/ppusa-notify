@@ -1,9 +1,9 @@
 {
-  "version": "1.0.2",
-  "generatedAt": "2026-11-30T10:24:04.991Z",
+  "version": "1.0.3",
+  "generatedAt": "2026-12-01T02:27:02.753Z",
   "note": "Buyer files must match these hashes or the notifier refuses to unlock.",
   "files": {
-    "manifest.json": "84631c924e25206fa865d19ed30a32507c1620ea7e76e376deb32de8fbd9416c",
+    "manifest.json": "3f26022fcd2705b67119f12bc89eaa9ad78bb694e0da33721a917cd452c8cb78",
     "background.js": "4e0f910b59d03278590f2c1175edac228926601a16eda287dba28b9f790fd6fc",
     "gate.js": "6b84ae5be09b39b3b56b32904d15cf050ed9c03179c4af87b7618e666efb0cf8",
     "popup.html": "5e4c9eb6305f49c5edba926a789c8c85ec7bd97420e0d41146fc29e4991f21ed",
@@ -12,6 +12,6 @@
     "updater.html": "0cdf10b73266a32fbf4cc66d3efbe6b1c30f506af2ae87f1074ae4f520f62785",
     "updater.js": "f7b7c8c55d0c5cfb132ded0e59ae81280648edde6ffd222f9fbdc8c1f2119ecd",
     "updater-page.js": "22cc90911f6c98ecf9dbf3e92720c3c974df7267baf9d8878ddc25986ad51089",
-    "updater-config.js": "c5d11b680db55ccd507f95dd02c491686bbe2949e0236e4de0601e4a3e967ab8"
+    "updater-config.js": "3d20602669e9faacf94a16ebcd9a4bc099f61a92ad83c480a6b7b73dbcccdae1"
   }
 }

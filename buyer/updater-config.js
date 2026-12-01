@@ -15,7 +15,6 @@ self.UPDATER_CONFIG = {
     'popup.html',
     'popup.js',
     'config.js',
-    'icon128.png',
     'updater.html',
     'updater.js',
     'updater-page.js',

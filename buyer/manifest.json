@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PPUSA War Call Notifier",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Checks access, then shows the latest war-call notification file for one hour.",
   "permissions": [
     "storage"
@@ -18,8 +18,5 @@
   "action": {
     "default_popup": "popup.html",
     "default_title": "War call notifier"
-  },
-  "icons": {
-    "128": "icon128.png"
   }
 }
