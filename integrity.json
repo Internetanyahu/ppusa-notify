@@ -1,6 +1,6 @@
 {
   "version": "1.0.3",
-  "generatedAt": "2026-12-01T02:27:02.753Z",
+  "generatedAt": "2026-12-01T02:28:14.472Z",
   "note": "Buyer files must match these hashes or the notifier refuses to unlock.",
   "files": {
     "manifest.json": "3f26022fcd2705b67119f12bc89eaa9ad78bb694e0da33721a917cd452c8cb78",
